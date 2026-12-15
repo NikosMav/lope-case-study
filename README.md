@@ -193,7 +193,7 @@ Three repositories: the platform, the search engine and the help center. 1,819 c
 
 ## My role
 
-*Nikos Mavrapidis · co-founder, Oct 2025 – Sep 2026 (part-time, alongside SoftCom); contributor from Mar 2025.* I worked across the whole platform (product, front end, back end, data, AI search, infrastructure and documentation) and was the most active contributor in both code repositories: 622 of 1,649 platform commits and 45 of 94 search-engine commits.
+*Nikos Mavrapidis · co-founder, Oct 2025 – Sep 2026 (part-time); contributor from Mar 2025.* I worked across the whole platform (product, front end, back end, data, AI search, infrastructure and documentation) and was the most active contributor in both code repositories: 622 of 1,649 platform commits and 45 of 94 search-engine commits.
 
 - **AI Scout and search quality** (AI search): skill matching that understands synonyms and composite skills, tested against a before/after evaluation harness; evidence-based skill inference; the vector-recall fix; the code-verified architecture of the ranking engine.
 - **The recruiter workspace** (product and front end): candidate grid and Kanban pipeline, candidate sheet, Companies, shortlist review and sharing, interview collaboration, CSV import and guided onboarding.
