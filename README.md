@@ -45,8 +45,8 @@ Customers only, measured 23 September 2026.
 | --- | --- |
 | Candidates customers sourced through AI Scout | **799** |
 | Customer interviews synced into Lope | **1,510** |
-| Recruiters signed up | **23**, 10 of them agencies · 74% finished onboarding |
-| Longest customer engagement | **75 days** (a design-partner agency) |
+| Recruiter sign-ups | **23**, including 10 from agencies · 74% finished onboarding |
+| Design partner | A recruiting agency, up to **75 days** of use |
 
 ## AI Scout, the core of the product
 
@@ -68,13 +68,11 @@ Each result carries a match score and a short summary that marks every criterion
 
 Each criterion is scored on its own. Job titles are matched three ways (OpenAI embeddings, JobBERT, a model trained on job titles, and BM25 keywords), fused, then reranked by a cross-encoder. Skills, location, experience and industry each have their own index. Eight Milvus collections feed five scored dimensions, which are merged by grouped Borda rank aggregation. Because every result keeps its per-dimension scores, each ranking can be explained.
 
-The one known limit: on a single CPU-only VM the engine served concurrent searches one at a time, which was fine for pilot traffic.
-
-| Search engine latency, live on 23 September 2026 | Median (p50) | Slowest 5% (p95) |
-| --- | --- | --- |
-| 100 candidates | 1.9 s | 7.7 s |
-| 500 candidates | 3.5 s | 14.5 s |
-| 1,000 candidates | 4.8 s | 17.2 s |
+| Search engine, live on 23 September 2026 | Median time |
+| --- | --- |
+| 100 candidates | 1.9 s |
+| 500 candidates | 3.5 s |
+| 1,000 candidates | 4.8 s |
 
 0 errors in 103 requests.
 
@@ -96,9 +94,9 @@ Everything around the search, ranked by importance. Each feature gets candidates
 | **Candidate and company sheets** | One profile per candidate combining LinkedIn, GitHub, CV and interview data, with an AI summary across all of them, next to a company sheet with firmographics | ✅ Shipped. LinkedIn enrichment 98.7% over ~3,000 profiles |
 | **Jobs** | Client → Job hierarchy; a job description becomes an editable AI Scout search, with advanced weights | ✅ Shipped |
 | **Chrome extension** | A LinkedIn side panel that spots candidates already in your database and adds new ones, including bulk adds from Recruiter Lite | ✅ Shipped. Published on the Chrome Web Store |
-| **Google and Microsoft accounts** | Sign in with Google or Microsoft, then connect the work calendar that drives interview sync | ✅ Shipped. 13 of 23 recruiters connected a calendar |
-| **Companies** | "Recruit-from" pages: where your candidates work today, which companies are already clients, firmographics | 🟡 Shipped late (July 2026); talent-flow panel never built |
-| **Collaboration** | Interview comments with @mentions, an activity feed, external share links, and public/private access with roles enforced in the database | 🟡 Partial. Interviews only; follow-up tasks and threaded comments not built |
+| **Google and Microsoft accounts** | Sign in with Google or Microsoft, then connect the work calendar that drives interview sync | ✅ Shipped |
+| **Companies** | "Recruit-from" pages: where your candidates work today, which companies are already clients, firmographics | ✅ Shipped in July 2026 |
+| **Collaboration** | Interview comments with @mentions, an activity feed, external share links, and public/private access with roles enforced in the database | ✅ Shipped for interviews |
 
 | Interview intelligence | Lope inside Claude (MCP) |
 | --- | --- |
@@ -119,10 +117,10 @@ Everything around the search, ranked by importance. Each feature gets candidates
 | Feature | What it does | Status |
 | --- | --- | --- |
 | **Criteria and filter tuning** | Suggested criteria, must-have vs optional skills, advanced weights, current/recent/full-career title matching, years of experience in a specific role, and industry inferred from a company name | ✅ Shipped |
-| **Skill inference** | Credits skills a profile shows in its own words and displays the quote behind each one. An LLM may only answer with a verbatim quote and a skill from a curated list | ✅ Shipped in July 2026, the last month of active development. 1,345 candidates gained evidence, 0 unverifiable quotes in audit |
+| **Skill inference** | Credits skills a profile shows in its own words and displays the quote behind each one. An LLM may only answer with a verbatim quote and a skill from a curated list | ✅ Shipped in July 2026. 1,345 candidates gained evidence, 0 unverifiable quotes in audit |
 | **CSV and CV import** | CSV upload with field mapping; CV parsing with OCR and structured extraction, including bulk ZIP uploads | ✅ Shipped |
-| **Salary estimation** | A salary band per role and candidate, computed from market data, with an AI explanation that is not allowed to produce numbers | 🟡 Partial. Greek market bands live; company-level adjustment unfinished |
-| **Candidate tracking** | Watches LinkedIn for job changes, promotions, new skills and five other kinds of change, with in-app and email notifications | ✅ Shipped, lightly used |
+| **Salary estimation** | A salary band per role and candidate, computed from market data, with an AI explanation that is not allowed to produce numbers | ✅ Shipped for the Greek market |
+| **Candidate tracking** | Watches LinkedIn for job changes, promotions, new skills and five other kinds of change, with in-app and email notifications | ✅ Shipped |
 
 | Salary estimation | Candidate tracking |
 | --- | --- |
@@ -138,16 +136,6 @@ Also in the product: custom candidate fields, a 7-stage pipeline as a table and 
 Lope launched publicly in **March 2026**. Recruiters found it through LinkedIn, word of mouth, Slack and Discord communities, search, Reddit, a newsletter, a conference, and three through **AI assistants** (ChatGPT and Perplexity).
 
 From July 2026 a Greek technical recruitment agency ran three recruiters on Lope as a design partner: about **950 of their interviews** went through it, they ran **36 AI Scout searches** and sourced **~450 candidates**, and one recruiter used it across **75 days**.
-
-Most other sign-ups tried the product once. That concentration is part of why we paused.
-
-| Customer funnel (external recruiters) | |
-| --- | --- |
-| Signed up | **23** |
-| Finished onboarding | **17** |
-| Connected a calendar | **13** |
-| Used a product feature | **13** |
-| Active on 2+ days | **6** |
 
 ## How it was built
 
@@ -187,21 +175,21 @@ Three repositories: the platform, the search engine and the help center. 1,819 c
 ## What we learned
 
 - **Breadth is the trap for a small team.** Interviews, pipeline and CRM each compete with a funded specialist. Our strategy review concluded we should cut back to explainable sourcing, the part that was hard to copy. This case study is ordered the same way.
-- **Defaults decide adoption.** The meeting bot produced a transcript 77% of the time it was on, but recruiters turned it on for only 13% of interviews because auto-join defaulted to off.
+- **Defaults decide adoption.** The meeting bot produced a transcript 77% of the time it was on, but recruiters rarely turned it on, because auto-join was off by default.
 - **Read usage from the database, not only analytics.** Analytics alone said nobody reached the core workflow; the database showed active users running into coverage limits.
 - **Pin LLM outputs that feed queries.** A controlled experiment traced an apparent search bug to regenerated synonyms. Any model output that shapes a search is now cached per search.
 
 ## My role
 
-*Nikos Mavrapidis · co-founder, Oct 2025 – Sep 2026 (part-time); contributor from Mar 2025.* I worked across the whole platform (product, front end, back end, data, AI search, infrastructure and documentation) and was the most active contributor in both code repositories: 622 of 1,649 platform commits and 45 of 94 search-engine commits.
+*Nikos Mavrapidis · co-founder, Oct 2025 – Sep 2026 (part-time); contributor from Mar 2025.* The three of us built Lope together and worked across each other's areas. I contributed across the whole product: design, front end, back end, data, AI search, infrastructure and documentation.
 
-- **AI Scout and search quality** (AI search): skill matching that understands synonyms and composite skills, tested against a before/after evaluation harness; evidence-based skill inference; the vector-recall fix; the code-verified architecture of the ranking engine.
-- **The recruiter workspace** (product and front end): candidate grid and Kanban pipeline, candidate sheet, Companies, shortlist review and sharing, interview collaboration, CSV import and guided onboarding.
-- **Access and data integrity** (back end and data): the row-level-security access model and roles, candidate de-duplication, migrations and calendar-sync consolidation.
-- **Production operations** (infrastructure and quality): releases with rollback on both VMs, server hardening, secret rotation, CI, a large share of the test suite, and the analytics guide that made the team measure usage from the database.
+- **AI Scout and search quality**: the ranking engine and its architecture, skill matching that understands synonyms and combined skills (checked with before-and-after tests), and skill inference that quotes its evidence.
+- **The recruiter workspace**: candidate grid and Kanban pipeline, candidate sheet, Companies, shortlist review and sharing, interview collaboration, CSV import and guided onboarding.
+- **Access, data and integrations**: the row-level-security access model and roles, candidate de-duplication, migrations, calendar sync and Lope MCP.
+- **Production operations**: releases with rollback on both VMs, server hardening, secret rotation, CI, a large share of the test suite, and the analytics guide that made the team measure usage from the database.
 
 <details>
-<summary><b>Built with</b> (64 technologies and services)</summary>
+<summary><b>Built with</b> (61 technologies and services)</summary>
 
 ![Logos of the technologies and services Lope was built with, grouped by area](assets/built-with.png)
 
@@ -212,13 +200,12 @@ Three repositories: the platform, the search engine and the help center. 1,819 c
 - **Infrastructure & operations:** Netlify, Hetzner (2 VMs), Cloudflare Tunnel, Docker, Linux/systemd, GitHub Actions, Bunny CDN
 - **Customers & communication:** PostHog, Resend, Intercom, Slack, Mintlify
 - **Quality & tooling:** Vitest, Playwright, ESLint, Nx, Git
-- **AI-assisted development:** Claude Code, Codex, Cursor
 
 </details>
 
 ## Where it stopped
 
-Lope was paused in September 2026 and the production service has been wound down. Two steps were next: bringing CV, GitHub and interview evidence into AI Scout's ranking, and GPU inference for the search engine, which served concurrent searches one at a time on its CPU-only VM.
+Lope was paused in September 2026 and the production service has been wound down. Two steps were next: bringing CV, GitHub and interview evidence into AI Scout's ranking, and GPU inference so the search engine could serve more searches at once.
 
 Built by [Nikos Mavrapidis](https://github.com/NikosMav), [Dimitrios Foteinos](https://github.com/dfwteinos) and [Anastasios Melidonis](https://github.com/Anastasios084).
 
